@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>loomify.media — Marketing Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F8F7F4;
+      --surface: #EFECEA;
+      --border: #D4CFC9;
+      --text-primary: #1A1A1A;
+      --text-secondary: #7A7672;
+      --text-muted: #A8A49F;
+      --accent: #1A1A1A;
+      --white: #FFFFFF;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      background: rgba(248,247,244,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-bottom-color: var(--border); }
+
+    .nav-logo {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--text-muted); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-cta {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 9px 20px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-cta:hover { background: var(--text-primary); color: var(--bg); border-color: var(--text-primary); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ticker */
+    .ticker-wrap {
+      position: absolute;
+      top: 50%;
+      left: 0; right: 0;
+      transform: translateY(-50%);
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+    }
+    .ticker-inner {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 38s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--font-display);
+      font-size: clamp(68px, 10vw, 140px);
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--border);
+      white-space: nowrap;
+      padding-right: 80px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    @keyframes tickerScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-inner { animation: none; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6.5vw, 96px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 36px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 360px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 112px 48px; }
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 48px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 64px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 48px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── WORK ── */
+    #work {}
+
+    .work-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 72px;
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4.5vw, 60px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .work-filter {
+      display: flex;
+      gap: 4px;
+    }
+    .filter-btn {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: none;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--surface);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4/3;
+    }
+    .project-card.tall { aspect-ratio: 3/4; }
+    .project-card.wide { grid-column: span 2; aspect-ratio: 21/9; }
+
+    .project-visual {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .project-card:hover .project-visual { transform: scale(1.03); }
+
+    /* Individual project backgrounds */
+    .proj-1 { background: linear-gradient(135deg, #E8E4DF 0%, #D0CCC6 100%); }
+    .proj-2 { background: linear-gradient(135deg, #DDD9D4 0%, #C8C3BC 100%); }
+    .proj-3 { background: linear-gradient(135deg, #E2DED8 0%, #CCCAC4 100%); }
+    .proj-4 { background: linear-gradient(135deg, #D5D1CB 0%, #BEBAB4 100%); }
+    .proj-5 { background: linear-gradient(135deg, #E5E1DB 0%, #D0CBC4 100%); }
+
+    /* Mock brand logos inside cards */
+    .proj-mock {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 38px);
+      font-weight: 300;
+      color: rgba(26,26,26,0.25);
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 24px;
+      line-height: 1.2;
+    }
+    .proj-mock sub {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      color: rgba(26,26,26,0.2);
+    }
+
+    .project-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 32px;
+      background: linear-gradient(to top, rgba(26,26,26,0.72) 0%, transparent 100%);
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .project-card:hover .project-info { transform: translateY(0); }
+
+    .project-meta {
+      position: absolute;
+      top: 24px; left: 32px; right: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .project-tag {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: rgba(248,247,244,0.85);
+      backdrop-filter: blur(8px);
+      padding: 5px 10px;
+    }
+    .project-year {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      background: rgba(248,247,244,0.85);
+      backdrop-filter: blur(8px);
+      padding: 5px 10px;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      color: #F8F7F4;
+      margin-bottom: 4px;
+    }
+    .project-desc {
+      font-size: 12px;
+      color: rgba(248,247,244,0.7);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--text-primary); color: var(--bg); }
+    #services .section-label { color: rgba(248,247,244,0.35); }
+    #services .section-label::after { background: rgba(248,247,244,0.15); }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .services-intro {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.5vw, 50px);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--bg);
+    }
+    .services-intro em { font-style: italic; color: rgba(248,247,244,0.5); }
+
+    .services-list { border-top: 1px solid rgba(248,247,244,0.12); }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(248,247,244,0.12);
+      cursor: default;
+      transition: padding 0.25s;
+    }
+    .service-item:hover { padding: 28px 16px; }
+
+    .service-left {}
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--bg);
+      margin-bottom: 4px;
+    }
+    .service-detail {
+      font-size: 12px;
+      color: rgba(248,247,244,0.45);
+      letter-spacing: 0.04em;
+    }
+    .service-arrow {
+      font-size: 20px;
+      color: rgba(248,247,244,0.25);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .service-item:hover .service-arrow { color: var(--bg); transform: translateX(4px); }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-left {}
+    .about-image-wrap {
+      aspect-ratio: 4/5;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-image-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #E8E4DF 0%, #CCC8C2 60%, #B8B4AE 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .about-img-logo {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 300;
+      color: rgba(26,26,26,0.18);
+      letter-spacing: -0.02em;
+    }
+    .about-img-sub {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.15);
+    }
+
+    .about-right {}
+    .about-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+    .about-headline {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.5vw, 52px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+    .about-headline em { font-style: italic; color: var(--text-secondary); }
+    .about-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+    .about-values {
+      display: flex;
+      gap: 0;
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .val-item {
+      flex: 1;
+      padding: 24px 0;
+      border-right: 1px solid var(--border);
+      padding-right: 24px;
+      padding-left: 0;
+    }
+    .val-item:last-child { border-right: none; padding-right: 0; padding-left: 24px; }
+    .val-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .val-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── CLIENTS ── */
+    #clients { padding: 72px 48px; }
+    .clients-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .clients-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+    }
+    .client-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .client-name:hover { color: var(--text-primary); }
+    .client-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ── PROCESS ── */
+    #process {}
+    .process-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .process-intro {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.5vw, 48px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      position: sticky;
+      top: 120px;
+    }
+    .process-steps {}
+    .process-step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 32px;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--border);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .step-content {}
+    .step-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--surface); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .testimonial-card {
+      background: var(--surface);
+      padding: 44px 40px;
+    }
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--text-primary);
+      margin-bottom: 32px;
+    }
+    .testimonial-quote::before { content: '"'; color: var(--text-muted); }
+    .testimonial-quote::after  { content: '"'; color: var(--text-muted); }
+    .testimonial-author {}
+    .author-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .author-role { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
+
+    /* ── CONTACT ── */
+    #contact {
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .contact-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 100px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 48px;
+      max-width: 800px;
+    }
+    .contact-headline em { font-style: italic; color: var(--text-secondary); }
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--text-primary);
+      border: 1px solid var(--text-primary);
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: transparent; color: var(--text-primary); }
+    .btn-secondary {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+
+    .contact-email {
+      margin-top: 40px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .contact-email a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 1px; transition: border-color 0.2s; }
+    .contact-email a:hover { border-color: var(--text-primary); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 36px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--text-muted); }
+    .footer-copy { font-size: 12px; color: var(--text-muted); }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      section { padding: 80px 24px; }
+      .section-divider { margin: 0 24px; }
+      .hero { padding: 0 24px 48px; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.wide { grid-column: span 1; aspect-ratio: 4/3; }
+      .services-layout { grid-template-columns: 1fr; gap: 48px; }
+      #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 40px; }
+      .clients-row { flex-wrap: wrap; gap: 20px; justify-content: center; }
+      .process-layout { grid-template-columns: 1fr; gap: 40px; }
+      .process-intro { position: static; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    /* Scroll-triggered fade-up */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo">loomify<span>.media</span></a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Start a Project</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="ticker-wrap">
+      <div class="ticker-inner">
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item">Brand Strategy</span>
+        <span class="ticker-item">Content Creation</span>
+        <span class="ticker-item">Social Media</span>
+        <span class="ticker-item">Video Production</span>
+        <span class="ticker-item">Growth Marketing</span>
+        <span class="ticker-item">Brand Strategy</span>
+        <span class="ticker-item">Content Creation</span>
+        <span class="ticker-item">Social Media</span>
+        <span class="ticker-item">Video Production</span>
+        <span class="ticker-item">Growth Marketing</span>
+      </div>
+    </div>
+
+    <div class="hero-content fade-up">
+      <p class="hero-eyebrow">Marketing Agency · Est. 2022</p>
+      <h1 class="hero-headline">
+        We build brands<br />
+        that <em>move</em> people.
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-sub">
+          Loomify is a full-service marketing agency crafting purposeful content, sharp strategy, and visual narratives that drive measurable growth.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">40+</div>
+            <div class="stat-label">Brands Served</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3.2M</div>
+            <div class="stat-label">Impressions Generated</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">96%</div>
+            <div class="stat-label">Client Retention</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-label">Selected Work</div>
+    <div class="work-header">
+      <h2 class="work-title">Projects that<br /><em>define</em> results.</h2>
+      <div class="work-filter">
+        <button class="filter-btn active" onclick="filterProjects(this,'all')">All</button>
+        <button class="filter-btn" onclick="filterProjects(this,'social')">Social</button>
+        <button class="filter-btn" onclick="filterProjects(this,'brand')">Branding</button>
+        <button class="filter-btn" onclick="filterProjects(this,'video')">Video</button>
+      </div>
+    </div>
+
+    <div class="projects-grid fade-up">
+
+      <div class="project-card" data-type="brand">
+        <div class="project-visual proj-1">
+          <div class="proj-mock">Alaav Bakes<sub>Brand Identity</sub></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-tag">Branding</span>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="project-info">
+          <div class="project-name">Alaav Bakes</div>
+          <div class="project-desc">Full brand identity & packaging design for artisan bakery</div>
+        </div>
+      </div>
+
+      <div class="project-card" data-type="social">
+        <div class="project-visual proj-2">
+          <div class="proj-mock">Plug N Go<sub>Social Media Campaign</sub></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-tag">Social Media</span>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="project-info">
+          <div class="project-name">Plug N Go EV</div>
+          <div class="project-desc">360° social media strategy driving 280% reach growth</div>
+        </div>
+      </div>
+
+      <div class="project-card wide" data-type="video">
+        <div class="project-visual proj-3">
+          <div class="proj-mock">Reel Series — Shaam Ki Chai<sub>Long-form Content Campaign · 6-Episode Video Series</sub></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-tag">Video Production</span>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="project-info">
+          <div class="project-name">Shaam Ki Chai — Reel Series</div>
+          <div class="project-desc">6-episode storytelling campaign: scripting, direction, and distribution strategy</div>
+        </div>
+      </div>
+
+      <div class="project-card" data-type="social">
+        <div class="project-visual proj-4">
+          <div class="proj-mock">Revogreen<sub>Content Strategy</sub></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-tag">Content</span>
+          <span class="project-year">2024</span>
+        </div>
+        <div class="project-info">
+          <div class="project-name">Revogreen Technologies</div>
+          <div class="project-desc">Sustainability content strategy for EV & green tech brand</div>
+        </div>
+      </div>
+
+      <div class="project-card" data-type="brand">
+        <div class="project-visual proj-5">
+          <div class="proj-mock">Hans Handmade<sub>Brand + Social Audit</sub></div>
+        </div>
+        <div class="project-meta">
+          <span class="project-tag">Branding</span>
+          <span class="project-year">2025</span>
+        </div>
+        <div class="project-info">
+          <div class="project-name">Hans Handmade</div>
+          <div class="project-desc">Slow fashion brand strategy, social audit & content direction</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-label">What We Do</div>
+    <div class="services-layout">
+      <div class="services-intro fade-up">
+        Every brand has a story worth <em>telling well.</em>
+      </div>
+      <div class="services-list fade-up">
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Social Media Management</div>
+            <div class="service-detail">Strategy · Scheduling · Analytics · Community</div>
+          </div>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Content Creation</div>
+            <div class="service-detail">Reels · Carousels · Copywriting · Photography Art Direction</div>
+          </div>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Video Ad Production</div>
+            <div class="service-detail">Scripting · AI Video · Editing · Performance Ads</div>
+          </div>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Brand Strategy</div>
+            <div class="service-detail">Positioning · Voice · Visual Identity Systems</div>
+          </div>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">Cold Outreach & Lead Gen</div>
+            <div class="service-detail">Email · DM Campaigns · Multi-touch Sequences</div>
+          </div>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-item">
+          <div class="service-left">
+            <div class="service-name">AI-Powered Workflows</div>
+            <div class="service-detail">Content Automation · VEO3 · Kling · AI Image Generation</div>
+          </div>
+          <div class="service-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients">
+    <p class="clients-label">Brands we've worked with</p>
+    <div class="clients-row">
+      <span class="client-name">Alaav Bakes</span>
+      <span class="client-dot"></span>
+      <span class="client-name">Plug N Go</span>
+      <span class="client-dot"></span>
+      <span class="client-name">Revogreen Technologies</span>
+      <span class="client-dot"></span>
+      <span class="client-name">Hans Handmade</span>
+      <span class="client-dot"></span>
+      <span class="client-name">Cafe Hulabila</span>
+      <span class="client-dot"></span>
+      <span class="client-name">Aqualogica</span>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left fade-up">
+      <div class="about-image-wrap">
+        <div class="about-image-inner">
+          <div class="about-img-logo">loomify</div>
+          <div class="about-img-sub">Kolkata · India</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right fade-up">
+      <p class="about-eyebrow">About the Agency</p>
+      <h2 class="about-headline">
+        We don't just make content —<br />
+        we build <em>marketing systems.</em>
+      </h2>
+      <p class="about-body">
+        Loomify.media is a full-service creative marketing agency based in Kolkata, India. We work with brands across retail, F&B, fashion, and sustainability sectors — helping them show up consistently, authentically, and strategically online.
+      </p>
+      <p class="about-body">
+        Our team combines deep strategy with fast creative execution. From scripting to scheduling, from cold outreach to content calendars — we operate as an embedded marketing partner, not just a vendor.
+      </p>
+      <div class="about-values">
+        <div class="val-item">
+          <div class="val-name">Strategy-led</div>
+          <div class="val-desc">Every piece of content starts with a clear commercial objective.</div>
+        </div>
+        <div class="val-item">
+          <div class="val-name">Execution-focused</div>
+          <div class="val-desc">We ship fast, iterate faster, and measure everything.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="section-label">How We Work</div>
+    <div class="process-layout">
+      <div class="process-intro fade-up">
+        A clear process.<br />
+        <em>Zero guesswork.</em>
+      </div>
+      <div class="process-steps">
+        <div class="process-step fade-up">
+          <div class="step-num">I</div>
+          <div class="step-content">
+            <div class="step-name">Discovery & Audit</div>
+            <div class="step-desc">We begin by understanding your brand, your audience, and what's already working. We audit your existing presence and identify the highest-leverage opportunities.</div>
+          </div>
+        </div>
+        <div class="process-step fade-up">
+          <div class="step-num">II</div>
+          <div class="step-content">
+            <div class="step-name">Strategy & Roadmap</div>
+            <div class="step-desc">We build a clear content and channel strategy aligned to your growth goals — including content pillars, platform playbooks, and campaign calendars.</div>
+          </div>
+        </div>
+        <div class="process-step fade-up">
+          <div class="step-num">III</div>
+          <div class="step-content">
+            <div class="step-name">Create & Produce</div>
+            <div class="step-desc">Our creative team gets to work — writing, designing, shooting, scripting, and producing content that matches your brand identity at every touchpoint.</div>
+          </div>
+        </div>
+        <div class="process-step fade-up">
+          <div class="step-num">IV</div>
+          <div class="step-content">
+            <div class="step-name">Distribute & Grow</div>
+            <div class="step-desc">We publish, run outreach, manage community interactions, and continuously optimize based on performance data to compound growth month over month.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-label">Client Voices</div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up">
+        <p class="testimonial-quote">Loomify completely transformed how we show up online. Our Instagram went from an afterthought to our best-performing sales channel in 60 days.</p>
+        <div class="testimonial-author">
+          <div class="author-name">Founder, Alaav Bakes</div>
+          <div class="author-role">Artisan Bakery · Kolkata</div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <p class="testimonial-quote">The strategic depth they bring is unlike typical agencies. They think like marketers, not just content creators — they understand the business behind the brand.</p>
+        <div class="testimonial-author">
+          <div class="author-name">Marketing Head, Revogreen Technologies</div>
+          <div class="author-role">EV & Sustainability · India</div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <p class="testimonial-quote">The Reels series they created for us drove real engagement — and the scripts were so on-brand. They got our voice immediately without much back and forth.</p>
+        <div class="testimonial-author">
+          <div class="author-name">Brand Manager, Plug N Go</div>
+          <div class="author-role">Electric Vehicles · Kolkata</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="contact-eyebrow">Let's Create Together</p>
+    <h2 class="contact-headline">
+      Ready to build something <em>remarkable?</em>
+    </h2>
+    <div class="contact-actions">
+      <a href="mailto:hello@loomify.media" class="btn-primary">Start a Project</a>
+      <a href="#work" class="btn-secondary">View Our Work</a>
+    </div>
+    <p class="contact-email">Or write to us at <a href="mailto:hello@loomify.media">hello@loomify.media</a></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">loomify<span>.media</span></a>
+    <p class="footer-copy">© 2025 Loomify Media. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">Behance</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Fade-up on scroll
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Hero immediate visible
+    document.querySelector('.hero .fade-up').classList.add('visible');
+
+    // Work filter
+    function filterProjects(btn, type) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (type === 'all' || card.dataset.type === type) {
+          card.style.opacity = '1';
+          card.style.pointerEvents = 'auto';
+        } else {
+          card.style.opacity = '0.25';
+          card.style.pointerEvents = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
